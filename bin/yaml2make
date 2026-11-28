@@ -51,9 +51,9 @@ CFG_PATH = (
             '<CV_CORE>/tests/cfg',
             )
 TEST_PATHS = (
-            '<CV_CORE>/tests/programs/corev-dv/',
-            '<CV_CORE>/tests/programs/embench/',
-            '<CV_CORE>/tests/programs/custom',
+            'tests/programs/corev-dv/',
+            'tests/programs/embench/',
+            'tests/programs/custom',
             )
 try:
     DEFAULT_CORE=os.environ['CV_CORE']
