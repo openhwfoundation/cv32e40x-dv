@@ -42,7 +42,7 @@ PROJ_ROOT_DIR=$PWD/../../../../../..
 TEST_DIR=$PROJ_ROOT_DIR/cv32/tests/core
 
 # create modified manifest
-grep -v "riscv_alu_div.sv" $PROJ_ROOT_DIR/core-v-cores/cv32e40x/cv32e40x_manifest.flist > mutated_manifest.flist
+grep -v "riscv_alu_div.sv" $PROJ_ROOT_DIR/core-under-test/cv32e40x/cv32e40x_manifest.flist > mutated_manifest.flist
 echo "../../riscv_alu_div_mutated_wrapper.sv" >> mutated_manifest.flist
 echo "mutated.sv" >> mutated_manifest.flist
 
