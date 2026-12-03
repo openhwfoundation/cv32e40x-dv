@@ -129,6 +129,11 @@ module mm_ram
 
     logic [31:0]                   data_addr_aligned;
 
+    // ACT4 uses these addresses as RAM when they fall inside the configured size.
+    bit  bsp_mmio = $test$plusargs("bsp_mmio");
+    wire bsp_mmio_addr = data_addr_i inside {UVMT_MMADDR_PRINT, UVMT_MMADDR_TESTSTATUS, UVMT_MMADDR_EXIT};
+    wire low_ram_addr = data_addr_i < 2 ** RAM_ADDR_WIDTH && !(bsp_mmio && bsp_mmio_addr);
+
     // signals for handshake
     logic                          data_rvalid_q;
     logic                          instr_rvalid_q;
@@ -441,7 +446,7 @@ module mm_ram
 
         if (data_req_i & data_gnt_o) begin
             if (data_we_i) begin // handle writes
-                if (data_addr_i < 2 ** RAM_ADDR_WIDTH ||
+                if (low_ram_addr ||
                     ( (data_addr_i >= dm_halt_addr_i) &&
                     (data_addr_i < (dm_halt_addr_i + (2 ** DBG_ADDR_WIDTH)) ))
                    )
@@ -580,7 +585,7 @@ module mm_ram
                 end
 
             end else begin // handle reads
-                if (data_addr_i < 2 ** RAM_ADDR_WIDTH ||
+                if (low_ram_addr ||
                     ( (data_addr_i >= dm_halt_addr_i) &&
                     (data_addr_i < (dm_halt_addr_i + (2 ** DBG_ADDR_WIDTH)) ))
                    )
@@ -645,7 +650,7 @@ module mm_ram
          || data_addr_i == MMADDR_DBG
          || data_addr_i == MMADDR_TESTSTATUS
          || data_addr_i == MMADDR_EXIT
-         || (data_addr_i inside {UVMT_MMADDR_PRINT, UVMT_MMADDR_TESTSTATUS, UVMT_MMADDR_EXIT})
+         || bsp_mmio_addr
          || data_addr_i == MMADDR_SIGBEGIN
          || data_addr_i == MMADDR_SIGEND
          || data_addr_i == MMADDR_SIGDUMP

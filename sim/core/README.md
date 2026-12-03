@@ -99,6 +99,9 @@ ASIM_FLAGS="-gui"`.
 Options
 -------
 A few plusarg options are supported:
+* `+bsp_mmio` gives the BSP console, status and exit registers priority where they overlap RAM.
+  For a 16 MiB build, run `make veri-test TEST=hello-world VERI_FLAGS="+bsp_mmio"`. The default 4 MiB build needs no flag.
+
 * `+verbose` to show all memory read and writes and other miscellaneous information.
 
 * `+vcd` to produce a vcd file called `riscy_tb.vcd`. Verilator always produces
